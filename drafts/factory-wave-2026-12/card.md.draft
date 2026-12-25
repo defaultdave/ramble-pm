@@ -1,0 +1,69 @@
+---
+project: ramble
+mode: project
+---
+
+# PM card: ramble
+
+DRAFT for `ramble/.claude/pm.md`, 2026-12-25. Dave applies it; `.claude/` is a protected path. Lines marked TODO name something that does not exist yet (see the wave plan's setup steps).
+
+## What this is
+A demo marketplace for bookable experiences, built to prove a planning method and an agent team. Phase: maintenance and test waves.
+
+## Where things live
+- Plan (frozen 2026-10-20): `~/Workspace/ramble-pm/plan/`; units in `docs/plan/units.yaml` (read-only; tiers are read from it)
+- Status: `~/Workspace/ramble-pm/STATUS.md`
+- Decisions: `~/Workspace/ramble-pm/DECISIONS.md` (append only; read with `tail`)
+- Delta log: `~/Workspace/ramble-pm/delta-log.md`
+- Merge rule: `~/Workspace/ramble-pm/merge-rule.md` (tiers, required checks, who merges, protected paths). The check below runs at every session start
+- Standards: `.claude/standards/stack-decisions.md`, `.claude/standards/architecture.md`
+- Tickets: GitHub issues on `defaultdave/ramble`; the ticket is the only copy
+- Board: GitHub project #19
+
+drift: ~/.claude/bin/rule-drift --rule ~/Workspace/ramble-pm/merge-rule.md
+
+## Report top line
+`WAVE: <A pilot | B standard | C critical> (exit: ...)`
+
+## Done means
+Acceptance criteria are checked on the issue. Verdicts go up as check runs through the merge desk. A unit is done when its PR has merged, never when the loop says published. Actuals come from `units-ledger.tsv` and `owner-minutes.tsv`.
+
+## How implementation runs
+`/senior --loop` from this hub, one worktree per unit, with the lines below. PRs are opened and merged by the App through `scripts/merge-desk/`, never with Dave's login.
+
+gate: pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm knip && pnpm build
+branch: unit/<id>-<slug>
+worktrees: .claude/worktrees
+specialists: spec-compliance, architecture-audit
+deadcode: pnpm knip
+qa: on
+qa-target: /Users/davidfleming/Workspace/ramble-orb-stack/stack s3 load <BRANCH>
+publish: /Users/davidfleming/Workspace/ramble-pm/tools/loop-publish.sh <WT> <BRANCH> <BASE> <BODY_FILE>
+scenarios: /Users/davidfleming/Workspace/ramble-pm/scenarios
+ledger: ../ramble-pm/units-ledger.tsv
+autostart: on
+
+Verdicts stay as files in the worktree. `loop-publish.sh` pushes the branch, posts the four agent verdicts as check runs on the pushed head, opens the PR, queues auto-merge and, for a critical unit, requests Dave's review; GitHub refuses a check run on a commit it has not received, so the checks cannot go up earlier. `qa-target:` needs the loop change in `vig/docs/upgrades/2026-12-factory/007/`. The gate leaves out `test:db` and `e2e`, which need a database; CI runs both.
+
+## QA notes
+- The address is `http://s3.localhost:3103`. Use that host name, never plain `localhost`: sign-in is refused there.
+- The stack runs the production build of the unit's commit on a clean seeded database. Payments, email and storage are the app's own fakes.
+- Guests sign in on the page. For a host, staff or ops account, get a sign-in link with `/Users/davidfleming/Workspace/ramble-orb-stack/stack s3 sign-in <email> <path>`, for example `ops@ramble.test /ops`, and open the link it prints. The `admin` account cannot open most of `/ops`.
+- Do not reset or reload the stack; the hub does that between units.
+
+## Sequencing
+The wave plan: `~/Workspace/ramble-pm/drafts/factory-wave-2026-12/README.md`. Wave A one unit at a time; wave B up to five builders with QA one at a time; wave C's two critical units reach Dave as one packet.
+
+## Hard lines (in addition to the agent's)
+- Never push, open a PR, post a check or queue auto-merge except through `scripts/merge-desk/` as the App.
+- Never touch a protected path: `.github/`, `.claude/`, `CLAUDE.md`, `scripts/merge-desk/`, `docs/adr/`, `docs/plan/`, the lint, TypeScript, test and scan configs. A unit that needs one stops and asks Dave.
+- No deploy, no production promotion, no ruleset, App or secret change, no issue created or closed without Dave.
+- A PR title starts with its unit id from `units.yaml`.
+- Prior client work is evidence, never a template.
+
+## Lanes
+none for this wave. Ramble's own `ramble-pm` agent and its lanes are not running while this card is in use; do not start both.
+
+## Memory
+- Public: `.claude/agent-memory/pm/` (committed; written for a stranger)
+- Private: `.claude/agent-memory-local/pm/` (gitignored)

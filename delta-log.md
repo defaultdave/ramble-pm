@@ -167,3 +167,9 @@ Reviews (U-060, U-044, U-061), host cancel (U-070), the CMS (U-076a to c), setti
 - Working rule: promote production only after `db-migrate-production` is green.
 - 2026-11-22, run 45052497572 (`fab9165`): `password authentication failed for user 'neondb_owner'` (28P01). The `production-database` environment secret `DATABASE_URL_UNPOOLED` (last set 2026-10-28) is stale or wrong; nothing was attempted on the data. The same cause for the first two runs is likely, not proven. Whether 0024 to 0034 apply cleanly is still untested on production data.
 - Correction to the entry above: the 11/04 build ignores `?q=`, so the page loading after the rollback did not test search. The new build's error log shows cached reads failing on `/`, `/gifts` and `/new-york/browse` (underlying cause not logged) and `BETTER_AUTH_SECRET is not set` on `/account`. The GitHub environment lists only a branch policy, no required reviewer, and no approval is recorded on any of the three runs.
+
+## 2026-12-25 (factory wave)
+- **1049 (U-032) closed:** PR 1081 merged 21:55 UTC, squash `af0c8ab`. 0 fix rounds, 1 audit rerun after the owner's B2 ruling. Tokens in `units-ledger.tsv`; no cost, because `token-audit` has no price for `claude-opus-5-6` or `claude-sonnet-5-6`.
+- **Pipeline fixes in wave A: 2.** (1) `tools/loop-publish.sh` exited 141 on a broken pipe in its tier lookup. (2) GitHub's `pull_request_target` default stopped `human-read` and `scope-manifest`. The stop rule applies: 1074 serves as the pilot rerun before wave B.
+- **Gap in the drift check:** `rule-drift` said the merge rule matched while two required checks could not start. It compares the ruleset, not whether each check still runs.
+- Runs that die in `startup_failure` cannot be rerun; a PR event (an edit to the body) starts new ones.
