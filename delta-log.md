@@ -173,3 +173,6 @@ Reviews (U-060, U-044, U-061), host cancel (U-070), the CMS (U-076a to c), setti
 - **Pipeline fixes in wave A: 2.** (1) `tools/loop-publish.sh` exited 141 on a broken pipe in its tier lookup. (2) GitHub's `pull_request_target` default stopped `human-read` and `scope-manifest`. The stop rule applies: 1074 serves as the pilot rerun before wave B.
 - **Gap in the drift check:** `rule-drift` said the merge rule matched while two required checks could not start. It compares the ruleset, not whether each check still runs.
 - Runs that die in `startup_failure` cannot be rerun; a PR event (an edit to the body) starts new ones.
+- **1074 (U-047b) closed:** PR 1082 merged 22:14 UTC, squash `77cbc6f`. 0 fix rounds, qa 4 of 4 scenarios on the `s3` stack, `human-read` and `scope-manifest` passed on open, no action from the owner. No cost, because `token-audit` has no price for `claude-sonnet-5-6`.
+- **Pipeline fixes needed by 1074: none.** Wave A is done. One quirk, not fixed: qa's first screenshots landed in the main checkout because the browser tool resolves relative paths there; qa moved them.
+- No `owner-minutes.tsv` line for this sitting: one prompt, so no duration to time.

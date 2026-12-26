@@ -24,7 +24,8 @@ Moved to `lanes/earlier.md` (2026-11-04).
 
 ### Factory wave (global `pm`, 2026-12-25)
 Plan: `drafts/factory-wave-2026-12/README.md`. Run by the global `pm` agent; do not start a `ramble-pm` lead or lane beside it. Eight tickets: 1049, 1074 to 1080.
-- **Wave A, pilot:** 1049 (U-032) merged 2026-12-25, [PR 1081](https://github.com/defaultdave/ramble/pull/1081), 0 fix rounds. **Next: 1074 (U-047b),** which is also the pilot rerun the stop rule asks for (two pipeline fixes, both in `delta-log.md`). Wave B starts only if 1074 needs none.
+- **Wave A, pilot: done 2026-12-25.** 1049 (U-032), [PR 1081](https://github.com/defaultdave/ramble/pull/1081), and 1074 (U-047b), [PR 1082](https://github.com/defaultdave/ramble/pull/1082), both merged with 0 fix rounds. 1074 needed no pipeline fix, so the stop rule is met. **Wave B is not started; it waits for the owner's go.**
+- **Unverified, seen once by qa on 1074:** picking the same time again in a second tab made a second checkout, and reloading the first checkout's address then showed "We can't find that page". Not checked on `main`, not ticketed. The checkout README also still says Continue can get a `held` answer, which `startPayment` cannot return.
 - **Branch names:** `unit/<unit id>-<issue>`, for example `unit/U-047b-1074`. The merge desk refuses `unit/1074-...`.
 - **Sandbox:** the gate, worktree add and remove, the `s3` load and the publish script run outside it.
 - **Open, owner:** prices for `claude-opus-5-6` and `claude-sonnet-5-6` in `token-audit` (ledger has no cost without them); a line in `.claude/standards/architecture.md` B2 saying a skipped read is not a decision; B16 exception for share images before 1076; commit the wave setup in `vig` and `ramble/.claude/pm.md`.
@@ -80,10 +81,10 @@ Older Next items: `lanes/lead.md`.
 ## Next chat
 
 ### Next chat: factory wave (use this one)
-- **Before you start:** nothing.
+- **Before you start:** read `scenarios/1074.md` (the wave plan asks for this before wave B), and say go for wave B.
 - **Run:** `/pm` in a new desktop chat in the ramble checkout.
 - **Model and effort:** Sonnet, medium.
-- **Prompt:** Continue the factory wave pilot with ticket 1074 (U-047b, standard). Read `### Factory wave` in `~/Workspace/ramble-pm/STATUS.md` and the wave plan it names, then follow `~/.claude/skills/senior/loop.md` for `--loop 1074` on branch `unit/U-047b-1074`, through publish with auto-merge. Never show the builder the scenarios file. Done looks like: the PR merged with `human-read` and `scope-manifest` passing on open, a ledger line, the worktree removed, and STATUS and delta-log updated with whether any pipeline fix was needed. Do not start wave B. Don't commit bookkeeping.
+- **Prompt:** Start factory wave B. Read `### Factory wave` in `~/Workspace/ramble-pm/STATUS.md` and the wave plan it names, then follow `~/.claude/skills/senior/loop.md` for `--loop` on 1075 (U-092) and 1077 (U-076c) in parallel, branches `unit/<unit id>-<issue>`, QA one at a time on the `s3` stack, through publish with auto-merge. Never show a builder a scenarios file. Do not start 1076, 1078 or the wave C tickets until what they depend on has merged. Done looks like: both PRs merged, ledger lines, worktrees removed, STATUS and delta-log updated. Don't commit bookkeeping.
 One block per lane. Open each lane in its own desktop chat with `/ramble-pm lane: <name>` (the PM claims the lane first). The lead's block is the default `/ramble-pm`.
 
 ### Next chat: lead
