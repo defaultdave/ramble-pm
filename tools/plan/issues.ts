@@ -71,13 +71,12 @@ const option = (name: string, value: string): string => {
   return o.id;
 };
 const EXECUTION = { "human-only": "Human-only", "human-led": "Human-led", "agent-fan-out": "Agent fan-out" } as const;
-const STATUS = (s: string) => (s === "done" ? "Done" : s === "todo" ? "Todo" : "In Progress");
 
 /** The board values for a unit, as gh item-edit flags. */
 function values(u: Unit): { name: string; flag: string; value: string }[] {
   const e = u.estimate_days;
   const v: { name: string; flag: string; value: string }[] = [
-    { name: "Status", flag: "--single-select-option-id", value: option("Status", STATUS(u.status)) },
+    { name: "Status", flag: "--single-select-option-id", value: option("Status", "Todo") },
     { name: "Unit ID", flag: "--text", value: u.id },
     { name: "Section", flag: "--single-select-option-id", value: option("Section", u.section) },
     { name: "Complexity", flag: "--single-select-option-id", value: option("Complexity", String(u.complexity)) },

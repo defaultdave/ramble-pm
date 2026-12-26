@@ -33,7 +33,6 @@ export interface Unit {
   actual_days: number | null;
   dave_minutes: number | null;
   tokens: number | null;
-  status: string;
   note?: string;
 }
 
