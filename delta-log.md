@@ -176,3 +176,11 @@ Reviews (U-060, U-044, U-061), host cancel (U-070), the CMS (U-076a to c), setti
 - **1074 (U-047b) closed:** PR 1082 merged 22:14 UTC, squash `77cbc6f`. 0 fix rounds, qa 4 of 4 scenarios on the `s3` stack, `human-read` and `scope-manifest` passed on open, no action from the owner. No cost, because `token-audit` has no price for `claude-sonnet-5-6`.
 - **Pipeline fixes needed by 1074: none.** Wave A is done. One quirk, not fixed: qa's first screenshots landed in the main checkout because the browser tool resolves relative paths there; qa moved them.
 - No `owner-minutes.tsv` line for this sitting: one prompt, so no duration to time.
+
+## 2026-12-26 (factory wave B)
+- **Re-estimate, 1075 (U-092):** criteria and scope amended after round 0 (see `DECISIONS.md`); rounds stay within 1 / 2 / 3.
+- **Pipeline gap:** the `s3` stack has no way to set an environment variable for one unit; 1075's QA switches `SITE_INDEXING` on by hand in the stack's variables file and removes it after.
+- **1077 (U-076c) closed:** [PR 1084](https://github.com/defaultdave/ramble/pull/1084) merged 17:26 UTC, squash `272babb`. 0 fix rounds, qa 6 of 6 scenarios. Left open: one README diagram edge (`lv --> ldf`); a refused Publish loses unsaved text (1078 covers it); the version table does not mark the current version; legal pages show nothing with scripting off (from the builder, not verified).
+- **1078 (U-076a) parked at round 0:** the builder stopped on the ticket's stop condition; no review, no PR. The ticket assumed the body stays in the mounted editor and nobody had checked it in a browser before the ticket was written.
+- **Pipeline gap:** `rebase-auditor audit` flags lines that changed on `main` since the branch was cut as removals, so the loop stops for the owner on any rebase over a sibling unit.
+- **1075 (U-092) closed:** [PR 1085](https://github.com/defaultdave/ramble/pull/1085) merged 18:37 UTC, squash `e289f84`. 2 fix rounds (estimate 1 / 2 / 3), qa 8 of 8 scenarios plus a header recheck. Round 2 came from a spec-compliance finding that was wrong about behaviour: the redirect already carried the header. Follow-ups: no test holds `htmlLimitedBots`; four exports in `src/lib/seo.ts` lack TSDoc; an unknown experience address answers 200 to a browser and 404 to Googlebot.

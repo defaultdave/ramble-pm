@@ -1,3 +1,6 @@
 unit	closed	rounds	tokens_builder	tokens_review	tokens_hub	cost	source
 1049	2026-12-25	0	866969	1410230	2767419		unit-cost --worktree /Users/davidfleming/Workspace/ramble/.claude/worktrees/U-032-1049 --ledger /Users/davidfleming/Workspace/ramble-pm/units-ledger.tsv  # no price for: claude-opus-5-6, claude-sonnet-5-6
 1074	2026-12-25	0	1002892	2771596	1466912		unit-cost --worktree /Users/davidfleming/Workspace/ramble/.claude/worktrees/U-047b-1074 --ledger /Users/davidfleming/Workspace/ramble-pm/units-ledger.tsv  # no price for: claude-sonnet-5-6
+1077	2026-12-26	0	5232102	2266719	3588759		unit-cost --worktree /Users/davidfleming/Workspace/ramble/.claude/worktrees/U-076c-1077 --ledger /Users/davidfleming/Workspace/ramble-pm/units-ledger.tsv  # no price for: claude-sonnet-5-6
+1078	2026-12-26	0	9399119	0	423113		unit-cost --worktree /Users/davidfleming/Workspace/ramble/.claude/worktrees/U-076a-1078 --ledger /Users/davidfleming/Workspace/ramble-pm/units-ledger.tsv  # no price for: claude-sonnet-5-6
+1075	2026-12-26	2	12183937	5534859	11152159		unit-cost --worktree /Users/davidfleming/Workspace/ramble/.claude/worktrees/U-092-1075 --ledger /Users/davidfleming/Workspace/ramble-pm/units-ledger.tsv  # no price for: claude-sonnet-5-6
